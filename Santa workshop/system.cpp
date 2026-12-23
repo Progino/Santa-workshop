@@ -77,3 +77,37 @@ int menu(vector <string> s, string t, string message = "") {
 		system("cls");
 	}
 }
+
+int select(vector <string> s) {
+	int selected = 0;
+		for (int i = 0;i < s.size();i++) {
+			if (i == selected) {
+				cout << "\033[106;30m";
+				cout << "  " << s[i] << "  ";
+				cout << "\033[0m" << endl;
+			}
+			else {
+				cout << " " << s[i] << endl;
+			}
+		}
+		int n = _getch();
+		if (n == 13) {
+
+			system("cls");
+			return selected + 1;
+		}
+		if (n == 224) {
+			n = _getch();
+			if (n == 72) {
+				if (selected > 0) {
+					selected--;
+				}
+			}
+			else if (n == 80) {
+				if (selected < (s.size() - 1)) {
+					selected++;
+				}
+			}
+		}
+		system("cls");
+	}

@@ -26,201 +26,248 @@ void generateElf(string type) {
 void elfMenu(int money) {
 	while (true) {
 		system("cls");
-		vector <string> e = { "Toy maker 25$(+20% productions)","Engineer  35$(+20% electrics)","Assembler 28$(+20% assembly)","Packer    22$(+20% packing)","Upgrade elf","Exit"};
-		int choice = menu(e, "ELFS");
+		//add a more general menu
+		vector <string> m = { "View all Elves","Hire elves","Upgrade elves","Exit" };
+		vector <string> e = { "Toy maker 25$(+20% productions)","Engineer  35$(+20% electrics)","Assembler 28$(+20% assembly)","Packer    22$(+20% packing)","Exit" };
 
-		switch (choice) {
-		case 1: {
-			system("cls");
-			if (money < 25) {
-				cout << endl;
-				cout << " Not enough money" << endl;
-				cout << "(Press enter to continue)" << endl;
-				cin.get();
-				break;
-			}
-			generateElf("Toy maker");
-			int i = elf.size() - 1;
-			cout << "-----------" << endl;
-			cout << "  NEW ELF  " << endl;
-			cout << "-----------" << endl<< endl;
-			cout << " Name:  " << elf[i].name << endl;
-			cout << " Type:  " << elf[i].type << endl;
-			cout << " Level: " << elf[i].level << endl << endl;
-			money -= 25;
-			cout << "(Press enter to continue)" << endl;
-			cin.get();
-			break;
-		}
-		case 2: {
-			system("cls");
-			if (money < 35) {
-				cout << endl;
-				cout << " Not enough money" << endl;
-				cout << "(Press enter to continue)" << endl;
-				cin.get();
-				break;
-			}
-			generateElf("Engineer");
-			int i = elf.size() - 1;
-			cout << "-----------" << endl;
-			cout << "  NEW ELF  " << endl;
-			cout << "-----------" << endl << endl;
-			cout << " Name:  " << elf[i].name << endl;
-			cout << " Type:  " << elf[i].type << endl;
-			cout << " Level: " << elf[i].level << endl << endl;
-			money -= 35;
-			cout << "(Press enter to continue)" << endl;
-			cin.get();
-			break;
-			break;
-		}
-		case 3: {
-			system("cls");
-			if (money < 28) {
-				cout << endl;
-				cout << " Not enough money" << endl;
-				cout << "(Press enter to continue)" << endl;
-				cin.get();
-				break;
-			}
-			generateElf("Assembler");
-			int i = elf.size() - 1;
-			cout << "-----------" << endl;
-			cout << "  NEW ELF  " << endl;
-			cout << "-----------" << endl << endl;
-			cout << " Name:  " << elf[i].name << endl;
-			cout << " Type:  " << elf[i].type << endl;
-			cout << " Level: " << elf[i].level << endl << endl;
-			money -= 28;
-			cout << "(Press enter to continue)" << endl;
-			cin.get();
-			break;
-			break;
-		}
-		case 4: {
-			system("cls");
-			if (money < 22) {
-				cout << endl;
-				cout << " Not enough money" << endl;
-				cout << "(Press enter to continue)" << endl;
-				cin.get();
-				break;
-			}
-			generateElf("Packer");
-			int i = elf.size() - 1;
-			cout << "-----------" << endl;
-			cout << "  NEW ELF  " << endl;
-			cout << "-----------" << endl << endl;
-			cout << " Name:  " << elf[i].name << endl;
-			cout << " Type:  " << elf[i].type << endl;
-			cout << " Level: " << elf[i].level << endl << endl;
-			money -= 22;
-			cout << "(Press enter to continue)" << endl;
-			cin.get();
-			break;
-			break;
-		}
-		case 5: {
-			if (elf.empty()) {
-				cout << endl;
-				cout << "No elf to upgrade" << endl;
-				cout << endl << "(Press enter to continue)" << endl;
-				cin.get();
-				break;
-			}
-			while (true) {
-				vector <string> e1;
-				for (int i = 0; i < elf.size(); i++) {
-					string n = elf[i].name + " " + elf[i].type;
-					if (elf[i].level == 1) {
-						n = n + " 10$";
-					}
-					else if (elf[i].level == 2) {
-						n = n + " 15$";
-					}
-					else if (elf[i].level == 3) {
-						n = n + " 25$";
-					}
-					else if (elf[i].level == 4) {
-						n = n + " 40$";
-					}
-					else if (elf[i].level == 5) {
-						n = n + " max level";
-					}
-					e1.push_back(n);
-				}
-				e1.push_back("Exit");
-				int e = menu(e1, "UPGRADE ELF" ) - 1;
-				
-				if (e == e1.size() - 1) {
+		while (true) {
+			int p = menu(m, "ELVES");
+
+			switch (p) {
+			case 1: {
+				system("cls");
+				cout << "---------------" << endl;
+				cout << "   ALL ELVES   " << endl;
+				cout << "---------------" << endl << endl;
+
+				if (elf.empty()) {
+					cout << "No elf yet" << endl;
+					cout << endl << "(Press enter to continue)" << endl;
+					cin.get();
 					system("cls");
 					break;
 				}
-
-				if (elf[e].level == 1) {
-					if (money >= 10) {
-						money -= 10;
-						elf[e].level++;
-					}
-					else {
-						cout << "Not enough money" << endl;
-						cout << "(Press enter to continue)" << endl;
-						cin.get();
-						system("cls");
-						continue;
-					}
+				for (int i = 0; i < elf.size();i++) {
+					cout << " " << elf[i].name << " " << elf[i].type << " level " << elf[i].level << endl;
 				}
-				else if (elf[e].level == 2) {
-					if (money >= 15) {
-						money -= 15;
-						elf[e].level++;
-					}
-					else {
-						cout << "Not enough money" << endl;
-						cout << "(Press enter to continue)" << endl;
-						cin.get();
-						system("cls");
-						continue;
-					}
-				}
-				else if (elf[e].level == 3) {
-					if (money >= 25) {
-						money -= 25;
-						elf[e].level++;
-					}
-					else {
-						cout << "Not enough money" << endl;
-						cout << "(Press enter to continue)" << endl;
-						cin.get();
-						system("cls");
-						continue;
-					}
-				}
-				else if (elf[e].level == 4) {
-					if (money >= 40) {
-						money -= 40;
-						elf[e].level++;
-					}
-					else {
-						cout << "Not enough money" << endl;
-						cout << "(Press enter to continue)" << endl;
-						cin.get();
-						system("cls");
-						continue;
-					}
-				}
-				else if (elf[e].level = 5) {
-					system("cls");
-					continue;
-				}
+				cout << endl << "(Press enter to continue)" << endl;
+				cin.get();
+				system("cls");
+				break;
 			}
+			case 2: {
+				while (true) {
+					system("cls");
+					bool exit = false;
+					int choice = menu(e, "HIRE ELVES");
+					switch (choice) {
+					case 1: {
+						system("cls");
+						if (money < 25) {
+							cout << endl;
+							cout << " Not enough money" << endl;
+							cout << "(Press enter to continue)" << endl;
+							cin.get();
+							break;
+						}
+						generateElf("Toy maker");
+						int i = elf.size() - 1;
+						cout << "-----------" << endl;
+						cout << "  NEW ELF  " << endl;
+						cout << "-----------" << endl << endl;
+						cout << " Name:  " << elf[i].name << endl;
+						cout << " Type:  " << elf[i].type << endl;
+						cout << " Level: " << elf[i].level << endl << endl;
+						money -= 25;
+						cout << "(Press enter to continue)" << endl;
+						cin.get();
+						break;
+					}
+					case 2: {
+						system("cls");
+						if (money < 35) {
+							cout << endl;
+							cout << " Not enough money" << endl;
+							cout << "(Press enter to continue)" << endl;
+							cin.get();
+							break;
+						}
+						generateElf("Engineer");
+						int i = elf.size() - 1;
+						cout << "-----------" << endl;
+						cout << "  NEW ELF  " << endl;
+						cout << "-----------" << endl << endl;
+						cout << " Name:  " << elf[i].name << endl;
+						cout << " Type:  " << elf[i].type << endl;
+						cout << " Level: " << elf[i].level << endl << endl;
+						money -= 35;
+						cout << "(Press enter to continue)" << endl;
+						cin.get();
+						break;
+						break;
+					}
+					case 3: {
+						system("cls");
+						if (money < 28) {
+							cout << endl;
+							cout << " Not enough money" << endl;
+							cout << "(Press enter to continue)" << endl;
+							cin.get();
+							break;
+						}
+						generateElf("Assembler");
+						int i = elf.size() - 1;
+						cout << "-----------" << endl;
+						cout << "  NEW ELF  " << endl;
+						cout << "-----------" << endl << endl;
+						cout << " Name:  " << elf[i].name << endl;
+						cout << " Type:  " << elf[i].type << endl;
+						cout << " Level: " << elf[i].level << endl << endl;
+						money -= 28;
+						cout << "(Press enter to continue)" << endl;
+						cin.get();
+						break;
+						break;
+					}
+					case 4: {
+						system("cls");
+						if (money < 22) {
+							cout << endl;
+							cout << " Not enough money" << endl;
+							cout << "(Press enter to continue)" << endl;
+							cin.get();
+							break;
+						}
+						generateElf("Packer");
+						int i = elf.size() - 1;
+						cout << "-----------" << endl;
+						cout << "  NEW ELF  " << endl;
+						cout << "-----------" << endl << endl;
+						cout << " Name:  " << elf[i].name << endl;
+						cout << " Type:  " << elf[i].type << endl;
+						cout << " Level: " << elf[i].level << endl << endl;
+						money -= 22;
+						cout << "(Press enter to continue)" << endl;
+						cin.get();
+						break;
+						break;
+					}
+					case 5: {
+						exit = true;
+						break;
+					}
+					}
+					if (exit) {
+						system("cls");
+						break;
+					}
+				}
+				break;
+			case 3: {
+				system("cls");
+				if (elf.empty()) {
+					cout << endl;
+					cout << "No elf to upgrade" << endl;
+					cout << endl << "(Press enter to continue)" << endl;
+					cin.get();
+					system("cls");
+					break;
+				}
+				while (true) {
+					system("cls");
+					vector <string> e1;
+					for (int i = 0; i < elf.size(); i++) {
+						string n = elf[i].name + " " + elf[i].type;
+						if (elf[i].level == 1) {
+							n = n + " 10$";
+						}
+						else if (elf[i].level == 2) {
+							n = n + " 15$";
+						}
+						else if (elf[i].level == 3) {
+							n = n + " 25$";
+						}
+						else if (elf[i].level == 4) {
+							n = n + " 40$";
+						}
+						else if (elf[i].level == 5) {
+							n = n + " max level";
+						}
+						e1.push_back(n);
+					}
+					e1.push_back("Exit");
+					int e = menu(e1, "UPGRADE ELF") - 1;
 
-		}
-		case 6: {
-			system("cls");
-			return;
-		}
+					if (e == e1.size() - 1) {
+						system("cls");
+						break;
+					}
+
+					if (elf[e].level == 1) {
+						if (money >= 10) {
+							money -= 10;
+							elf[e].level++;
+						}
+						else {
+							cout << "Not enough money" << endl;
+							cout << "(Press enter to continue)" << endl;
+							cin.get();
+							system("cls");
+							continue;
+						}
+					}
+					else if (elf[e].level == 2) {
+						if (money >= 15) {
+							money -= 15;
+							elf[e].level++;
+						}
+						else {
+							cout << "Not enough money" << endl;
+							cout << "(Press enter to continue)" << endl;
+							cin.get();
+							system("cls");
+							continue;
+						}
+					}
+					else if (elf[e].level == 3) {
+						if (money >= 25) {
+							money -= 25;
+							elf[e].level++;
+						}
+						else {
+							cout << "Not enough money" << endl;
+							cout << "(Press enter to continue)" << endl;
+							cin.get();
+							system("cls");
+							continue;
+						}
+					}
+					else if (elf[e].level == 4) {
+						if (money >= 40) {
+							money -= 40;
+							elf[e].level++;
+						}
+						else {
+							cout << "Not enough money" << endl;
+							cout << "(Press enter to continue)" << endl;
+							cin.get();
+							system("cls");
+							continue;
+						}
+					}
+					else if (elf[e].level = 5) {
+						system("cls");
+						continue;
+					}
+				}
+				break;
+			}
+			case 4: {
+				system("cls");
+				return;
+			}
+			}
+			}
 		}
 	}
 }
