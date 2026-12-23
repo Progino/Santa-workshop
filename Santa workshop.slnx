@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Santa workshop/Santa workshop.vcxproj" Id="0e919533-ca9b-46ae-9141-ee2aca7dc62e" />
+</Solution>
