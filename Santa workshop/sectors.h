@@ -4,4 +4,6 @@
 
 using namespace std;
 
-void elfMenu(int money);
+void elfMenu(int &money);
+
+void factoryMenu(int& money);

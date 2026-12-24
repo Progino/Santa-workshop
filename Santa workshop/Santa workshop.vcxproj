@@ -139,13 +139,14 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="departments.cpp" />
+    <ClCompile Include="factory.cpp" />
     <ClCompile Include="elf.cpp" />
     <ClCompile Include="machines.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="system.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="elf.h" />
     <ClInclude Include="sectors.h" />
     <ClInclude Include="system.h" />
   </ItemGroup>

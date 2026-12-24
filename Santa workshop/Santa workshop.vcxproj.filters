@@ -24,7 +24,7 @@
     <ClCompile Include="machines.cpp">
       <Filter>File di origine</Filter>
     </ClCompile>
-    <ClCompile Include="departments.cpp">
+    <ClCompile Include="factory.cpp">
       <Filter>File di origine</Filter>
     </ClCompile>
     <ClCompile Include="system.cpp">
@@ -36,6 +36,9 @@
       <Filter>File di intestazione</Filter>
     </ClInclude>
     <ClInclude Include="sectors.h">
+      <Filter>File di intestazione</Filter>
+    </ClInclude>
+    <ClInclude Include="elf.h">
       <Filter>File di intestazione</Filter>
     </ClInclude>
   </ItemGroup>

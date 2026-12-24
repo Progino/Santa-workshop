@@ -1,17 +1,11 @@
 #include "system.h"
+#include "elf.h"
 #include  <iostream>
 #include <vector>
 #include <string>
 
 using namespace std;
 
-//option update elfs(AFTER)
-
-struct ELF{
-	string name;
-	string type;
-	int level = 1;
-};
 vector <ELF> elf;
 vector <string> names = { "Jingle", "Sparkle", "Tinsel", "Buddy", "Frosty", "Snowflake", "Peppermint", "Gingerbread", "Twinkle", "Holly", "Jolly", "Merry", "Candy", "Cookie","Cinnamon", "Nutmeg", "Sugarplum", "Elfie","Pip","Chip", "Sprout", "Chestnut", "Noel", "Kringle", "Blizzard", "Evergreen", "Garland", "Mistletoe", "Starlight", "Winter" };
 
@@ -23,10 +17,9 @@ void generateElf(string type) {
 	elf.push_back(a);
 }
 
-void elfMenu(int money) {
+void elfMenu(int &money) {
 	while (true) {
 		system("cls");
-		//add a more general menu
 		vector <string> m = { "View all Elves","Hire elves","Upgrade elves","Exit" };
 		vector <string> e = { "Toy maker 25$(+20% productions)","Engineer  35$(+20% electrics)","Assembler 28$(+20% assembly)","Packer    22$(+20% packing)","Exit" };
 

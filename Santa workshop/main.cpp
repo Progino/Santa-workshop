@@ -40,7 +40,7 @@ int main() {
 				break;
 			}
 			case 2: {
-				//factoryMenu(money);
+				factoryMenu(money);
 				break;
 			}
 			case 3: {
