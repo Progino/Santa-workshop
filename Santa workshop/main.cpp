@@ -3,6 +3,8 @@
 #include <iostream>
 #include <vector>
 #include <string>
+#include <ctime>
+#include <limits>
 
 using namespace std;
 
@@ -31,7 +33,7 @@ int main() {
 		cin.get();
 		system("cls");
 		bool next = false;
-		vector <string> m = { "Elf managment","Factory managment","Resource managment","Production Managment","Next day" };
+		vector <string> m = { "Elf managment","Factory managment","Machine managment","Production Managment","Next day" };
 		while (true) {
 			int a = menu(m, "WORKSHOP");
 			switch (a) {
@@ -44,7 +46,7 @@ int main() {
 				break;
 			}
 			case 3: {
-				//resourceMenu(money);
+				machineMenu(money);
 				break;
 			}
 			case 4: {

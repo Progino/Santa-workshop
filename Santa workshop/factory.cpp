@@ -1,6 +1,6 @@
 #include "sectors.h"
 #include "system.h"
-#include "elf.h"
+#include "structs.h"
 #include <iostream>
 #include <vector>
 #include <string>

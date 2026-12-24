@@ -146,7 +146,7 @@
     <ClCompile Include="system.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="elf.h" />
+    <ClInclude Include="structs.h" />
     <ClInclude Include="sectors.h" />
     <ClInclude Include="system.h" />
   </ItemGroup>
