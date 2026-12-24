@@ -48,19 +48,19 @@ void factoryMenu(int& money) {
 					//for now only elves;
 					int eff = 0;
 					for (int i = 0;i < dep.size();i++) {
-						if (dep[i].level = 1) {
+						if (dep[i].level == 1) {
 							eff += 20;
 						}
-						else if (dep[i].level = 2) {
+						else if (dep[i].level == 2) {
 							eff += 25;
 						}
-						else if (dep[i].level = 3) {
+						else if (dep[i].level == 3) {
 							eff += 30;
 						}
-						else if (dep[i].level = 4) {
+						else if (dep[i].level == 4) {
 							eff += 40;
 						}
-						else if (dep[i].level = 5) {
+						else if (dep[i].level == 5) {
 							eff += 50;
 						}
 					}

@@ -11,11 +11,19 @@ struct ELF {
 };
 
 struct MACHINE {
-	string name;
+	std::string name;
 	int number;
-	string type;
+	std::string type;
 	int level = 1;
 };
+
+struct MATERIALS {
+	int wood = 0;
+	int electronic = 0;
+	int boxes = 0;
+};
+
+extern MATERIALS materials;
 
 extern std::vector <ELF> elf;
 

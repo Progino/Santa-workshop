@@ -7,9 +7,9 @@
 #include <limits>
 
 using namespace std;
+//show the toys/day, efficency and everything related
 
 int main() {
-	vector <string> y = { "Yes","No" };
 	srand(time(0));
 	int money = 500;
 	int day = 1;
@@ -33,7 +33,7 @@ int main() {
 		cin.get();
 		system("cls");
 		bool next = false;
-		vector <string> m = { "Elf managment","Factory managment","Machine managment","Production Managment","Next day" };
+		vector <string> m = { "Elf managment","Factory managment","Machine managment","Materials managment","Next day" };
 		while (true) {
 			int a = menu(m, "WORKSHOP");
 			switch (a) {
@@ -50,7 +50,7 @@ int main() {
 				break;
 			}
 			case 4: {
-				//productionMenu(money);
+				materialsMenu(money);
 				break;
 			}
 			case 5: {
