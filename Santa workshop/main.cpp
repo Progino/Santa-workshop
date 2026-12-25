@@ -33,16 +33,16 @@ int main() {
 		cin.get();
 		system("cls");
 		bool next = false;
-		vector <string> m = { "Elf managment","Factory managment","Machine managment","Materials managment","Next day" };
+		vector <string> m = { "Factory managment","Elf managment","Machine managment","Materials managment","Next day" };
 		while (true) {
 			int a = menu(m, "WORKSHOP");
 			switch (a) {
 			case 1: {
-				elfMenu(money);
+				factoryMenu(money);
 				break;
 			}
 			case 2: {
-				factoryMenu(money);
+				elfMenu(money);
 				break;
 			}
 			case 3: {

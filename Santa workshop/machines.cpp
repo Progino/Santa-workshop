@@ -50,7 +50,6 @@ void machineMenu(int& money) {
 					}
 					MACHINE mac;
 					mac.type = "Toy maker";
-					mac.number = machine.size();
 					mac.name = "Wood carver";
 					mac.level = 1;
 					machine.push_back(mac);
@@ -76,7 +75,6 @@ void machineMenu(int& money) {
 					}
 					MACHINE mac;
 					mac.type = "Engineer";
-					mac.number = machine.size();
 					mac.name = "Soldering station";
 					mac.level = 1;
 					machine.push_back(mac);
@@ -103,7 +101,6 @@ void machineMenu(int& money) {
 					}
 					MACHINE mac;
 					mac.type = "Assembler";
-					mac.number = machine.size();
 					mac.name = "Screwdriver arm";
 					mac.level = 1;
 					machine.push_back(mac);
@@ -130,7 +127,6 @@ void machineMenu(int& money) {
 					}
 					MACHINE mac;
 					mac.type = "Packer";
-					mac.number = machine.size();
 					mac.name = "Auto-wrapper";
 					mac.level = 1;
 					machine.push_back(mac);
@@ -174,16 +170,16 @@ void machineMenu(int& money) {
 					string u;
 					u = machine[i].name + " level: " + to_string(machine[i].level);
 					if (machine[i].level == 1) {
-						u = u + " (30$)";
+						u = u + " 50 gifts (30$)";
 					}
 					else if (machine[i].level == 2) {
-						u = u + " (50$)";
+						u = u + " 80 gifts (50$)";
 					}
 					else if (machine[i].level == 3) {
-						u = u + " (80$)";
+						u = u + " 120 gifts (80$)";
 					}
 					else if (machine[i].level == 4) {
-						u = u + " (120$)";
+						u = u + " 180 gifts (120$)";
 					}
 					else if (machine[i].level == 5) {
 						u = u + " (MAX LEVEL)";
@@ -253,7 +249,7 @@ void machineMenu(int& money) {
 						continue;
 					}
 				}
-				else if (machine[b].level == 1) {
+				else if (machine[b].level == 5) {
 						system("cls");
 						continue;
 				}

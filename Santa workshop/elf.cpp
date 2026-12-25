@@ -172,16 +172,16 @@ void elfMenu(int &money) {
 					for (int i = 0; i < elf.size(); i++) {
 						string n = elf[i].name + " " + elf[i].type;
 						if (elf[i].level == 1) {
-							n = n + " 10$";
+							n = n + " 25% production(10$)";
 						}
 						else if (elf[i].level == 2) {
-							n = n + " 15$";
+							n = n + " 35% production(15$)";
 						}
 						else if (elf[i].level == 3) {
-							n = n + " 25$";
+							n = n + " 45% production(25$)";
 						}
 						else if (elf[i].level == 4) {
-							n = n + " 40$";
+							n = n + " 60% production(40$)";
 						}
 						else if (elf[i].level == 5) {
 							n = n + " max level";

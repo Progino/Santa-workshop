@@ -12,7 +12,6 @@ struct ELF {
 
 struct MACHINE {
 	std::string name;
-	int number;
 	std::string type;
 	int level = 1;
 };
