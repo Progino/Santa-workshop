@@ -248,7 +248,7 @@ void elfMenu(int &money) {
 							continue;
 						}
 					}
-					else if (elf[e].level = 5) {
+					else if (elf[e].level == 5) {
 						system("cls");
 						continue;
 					}

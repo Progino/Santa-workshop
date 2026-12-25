@@ -1,5 +1,6 @@
 #include "sectors.h"
 #include "system.h"
+#include "structs.h"
 #include <iostream>
 #include <vector>
 #include <string>
@@ -7,13 +8,14 @@
 #include <limits>
 
 using namespace std;
-//show the toys/day, efficency and everything related
+//show how much money left everywhere
 
 int main() {
 	srand(time(0));
-	int money = 500;
+	int money = 1000;
 	int day = 1;
 	int toys = 0;
+	bool won = false;
 	cout << "----------------------" << endl;
 	cout << "    SANTA WORKSHOP    " << endl;
 	cout << "----------------------" << endl << endl;
@@ -33,7 +35,7 @@ int main() {
 		cin.get();
 		system("cls");
 		bool next = false;
-		vector <string> m = { "Factory managment","Elf managment","Machine managment","Materials managment","Next day" };
+		vector <string> m = { "Factory Efficiency","Elf managment","Machine managment","Materials managment","Next day" };
 		while (true) {
 			int a = menu(m, "WORKSHOP");
 			switch (a) {
@@ -63,14 +65,76 @@ int main() {
 				break;
 			}
 		}
+		int effMax = 0;
+		int effT = eff("Toy maker");
+		int effE = eff("Engineer");
+		int effA = eff("Assembler");
+		int effP = eff("Packer");
+		effMax = effT;
+		if (effMax > effE) {
+			effMax = effE;
+		}
+		if (effMax > effA) {
+			effMax = effA;
+		}
+		if (effMax > effP) {
+			effMax = effP;
+		}
+		int matMax = materials.wood;
+		if (matMax > materials.electronic) {
+			matMax = materials.electronic;
+		}
+		if (matMax > materials.boxes) {
+			matMax = materials.boxes;
+		}
+		if (effMax > matMax) {
+			toys += matMax;
+			materials.wood -= matMax;
+			materials.electronic -= matMax;
+			materials.boxes -= matMax;
+			money += matMax;
+		}
+		else if (effMax <= matMax) {
+			toys += effMax;
+			materials.wood -= effMax;
+			materials.electronic -= effMax;
+			materials.boxes -= effMax;
+			money += effMax;
+		}
+		if (toys >= 10000) {
+			won = true;
+		}
 
-		if (day == 24) {
+		if (day == 24 ||  won) {
 			system("cls");
 			break;
 		}
 		day++;
 	}
-	//Final summary
-
-	return 0;
+	if (won) {
+		cout << "---------------------" << endl;
+		cout << " YOU SAVED CHRISTMAS " << endl;
+		cout << "---------------------" << endl << endl;
+		cout << "Toys: " << toys << endl;
+		cout << "Money: " << money << "$" << endl;
+		cout << "Elves: " << elf.size() << endl;
+		cout << "Machines: " << machine.size() << endl;
+		cout << "---------------------" << endl << endl;
+		cout << "Press enter and enjoy Christams!" << endl;
+		cin.get();
+		return 0;
+	}
+	else if (!won) {
+		cout << "--------------------------" << endl;
+		cout << " YOU DIDN'T SAVE CHRISTMAS" << endl;
+		cout << "--------------------------" << endl << endl;
+		cout << "Toys: " << toys <<"/10.000" << endl;
+		cout << "Money: " << money << "$" << endl;
+		cout << "Elves: " << elf.size() << endl;
+		cout << "Machines: " << machine.size() << endl;
+		cout << "---------------------" << endl << endl;
+		cout << "Press enter to exit" << endl;
+		cin.get();
+		return 0;
+	}
 }

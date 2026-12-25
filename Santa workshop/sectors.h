@@ -6,6 +6,8 @@ using namespace std;
 
 void elfMenu(int &money);
 
+int eff(string s);
+
 void factoryMenu(int& money);
 
 void machineMenu(int& money);
