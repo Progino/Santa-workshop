@@ -17,10 +17,10 @@ void generateElf(string type) {
 	elf.push_back(a);
 }
 
-void elfMenu(int &money) {
+void elfMenu(int& money) {
 	while (true) {
 		system("cls");
-		vector <string> m = { "View all Elves","Hire elves","Upgrade elves","Exit" };
+		vector <string> m = { "View all elves","Hire elves","Upgrade elves","Fire elves","Exit" };
 		vector <string> e = { "Toy maker 25$(+20% productions)","Engineer  35$(+20% electrics)","Assembler 28$(+20% assembly)","Packer    22$(+20% packing)","Exit" };
 
 		while (true) {
@@ -156,6 +156,7 @@ void elfMenu(int &money) {
 					}
 				}
 				break;
+			}
 			case 3: {
 				system("cls");
 				if (elf.empty()) {
@@ -257,8 +258,104 @@ void elfMenu(int &money) {
 			}
 			case 4: {
 				system("cls");
-				return;
+				if (elf.empty()) {
+					cout << "Noelf to fire" << endl;
+					cout << "(Press enter to continue)" << endl;
+					cin.get();
+					system("cls");
+					break;
+				}
+
+				while (true) {
+					system("cls");
+					vector <string> name;
+					for (int i = 0;i < elf.size();i++) {
+						string d = elf[i].name + " " + elf[i].type + " level: " + to_string(elf[i].level);
+						name.push_back(d);
+					}
+					name.push_back("Exit");
+
+					int b = menu(name, "FIRE ELVES | MONEY: " + to_string(money)) - 1;
+
+					if (b == elf.size()) {
+						system("cls");
+						break;
+					}
+					if (elf[b].type == "Toy maker") {
+						if (elf[b].level == 1) {
+							money += 25;
+						}
+						else if (elf[b].level == 2) {
+							money += 35;
+						}
+						else if (elf[b].level == 3) {
+							money += 50;
+						}
+						else if (elf[b].level == 4) {
+							money += 75;
+						}
+						else if (elf[b].level == 5) {
+							money += 115;
+						}
+					}
+					else if (elf[b].type == "Engineer") {
+						if (elf[b].level == 1) {
+							money += 35;
+						}
+						else if (elf[b].level == 2) {
+							money += 45;
+						}
+						else if (elf[b].level == 3) {
+							money += 60;
+						}
+						else if (elf[b].level == 4) {
+							money += 85;
+						}
+						else if (elf[b].level == 5) {
+							money += 125;
+						}
+					}
+					else if (elf[b].type == "Assembler") {
+						if (elf[b].level == 1) {
+							money += 28;
+						}
+						else if (elf[b].level == 2) {
+							money += 38;
+						}
+						else if (elf[b].level == 3) {
+							money += 53;
+						}
+						else if (elf[b].level == 4) {
+							money += 78;
+						}
+						else if (elf[b].level == 5) {
+							money += 118;
+						}
+					}
+					else if (elf[b].type == "Packer") {
+						if (elf[b].level == 1) {
+							money += 22;
+						}
+						else if (elf[b].level == 2) {
+							money += 32;
+						}
+						else if (elf[b].level == 3) {
+							money += 47;
+						}
+						else if (elf[b].level == 4) {
+							money += 72;
+						}
+						else if (elf[b].level == 5) {
+							money += 112;
+						}
+					}
+					elf.erase(elf.begin() + b);
+				}
+				break;
 			}
+			case 5: {
+				system("cls");
+				return;
 			}
 			}
 		}
