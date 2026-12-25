@@ -33,7 +33,7 @@ void materialsMenu(int &money) {
 			bool exit = false;
 			while (true) {
 				system("cls");
-				int c = menu(b, "BUY MATERIALS");
+				int c = menu(b, "BUY MATERIALS | MONEY: " + to_string(money) + "$");
 				switch (c) {
 				case 1: {
 					if (money < 10) {

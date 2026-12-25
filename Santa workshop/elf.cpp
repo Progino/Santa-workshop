@@ -52,7 +52,7 @@ void elfMenu(int &money) {
 				while (true) {
 					system("cls");
 					bool exit = false;
-					int choice = menu(e, "HIRE ELVES");
+					int choice = menu(e, "HIRE ELVES | MONEY: " + to_string(money) + "$");
 					switch (choice) {
 					case 1: {
 						system("cls");
@@ -189,7 +189,7 @@ void elfMenu(int &money) {
 						e1.push_back(n);
 					}
 					e1.push_back("Exit");
-					int e = menu(e1, "UPGRADE ELF") - 1;
+					int e = menu(e1, "UPGRADE ELF | MONEY: " + to_string(money) + "$") - 1;
 
 					if (e == e1.size() - 1) {
 						system("cls");

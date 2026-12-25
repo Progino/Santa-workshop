@@ -11,7 +11,7 @@ vector <MACHINE> machine;
 
 void machineMenu(int& money) {
 	while (true) {
-		vector <string> m = { "View all machines","Buy machines","Upgrade machine","Exit" };
+		vector <string> m = { "View all machines","Buy machines","Upgrade machine","Sell machines","Exit"};
 		vector <string> name = { "Wood carver(75$)","Soldering station(95$)","Screwdriver arm(80$)","Auto-wrapper(60$)","Exit" };
 		int a = menu(m, "MACHINES");
 		switch (a) {
@@ -38,7 +38,7 @@ void machineMenu(int& money) {
 		case 2: {
 			while (true) {
 				bool exit = false;
-				int b = menu(name, "BUY MACHINES");
+				int b = menu(name, "BUY MACHINES | MONEY: "+ to_string(money) + "$");
 				switch (b) {
 				case 1: {
 					if (money < 75) {
@@ -188,7 +188,7 @@ void machineMenu(int& money) {
 				}
 				upgrade.push_back("Exit");
 			
-				int b = menu(upgrade, "UPGRADE") - 1;
+				int b = menu(upgrade, "UPGRADE | MONEY: " + to_string(money) + "$") - 1;
 				if (b == machine.size()) {
 					system("cls");
 					break;
@@ -257,6 +257,101 @@ void machineMenu(int& money) {
 			break;
 		}
 		case 4: {
+			if (machine.empty()) {
+				system("cls");
+				cout << "No machine to sell" << endl;
+				cout << "(Press enter to continue" << endl;
+				cin.get();
+				system("cls");
+				break;
+			}
+			while (true) {
+				vector <string> mac;
+				for (int i = 0;i < machine.size();i++) {
+					mac.push_back(machine[i].name);
+				}
+				mac.push_back("Exit");
+			
+				system("cls");
+				int b = menu(mac, "SELL MACHINES | MONEY: " + to_string(money) +"$") - 1;
+				if (b == mac.size() - 1) {
+					system("cls");
+					break;
+				}
+				if (machine[b].type == "Toy maker") {
+					if (machine[b].level == 1) {
+						money += 75;
+					}
+					else if (machine[b].level == 2) {
+						money += 105;
+					}
+					else if (machine[b].level == 3) {
+						money += 155;
+					}
+					else if (machine[b].level == 4) {
+						money += 235;
+					}
+					else if (machine[b].level == 5) {
+						money += 355;
+					}
+				}
+				else if (machine[b].type == "Engineer") {
+					if (machine[b].level == 1) {
+						money += 95;
+					}
+					else if (machine[b].level == 2) {
+						money += 125;
+					}
+					else if (machine[b].level == 3) {
+						money += 175;
+					}
+					else if (machine[b].level == 4) {
+						money += 255;
+					}
+					else if (machine[b].level == 5) {
+						money += 375;
+					}
+				}
+				else if (machine[b].type == "Assembler") {
+					if (machine[b].level == 1) {
+						money += 80;
+					}
+					else if (machine[b].level == 2) {
+						money += 110;
+					}
+					else if (machine[b].level == 3) {
+						money += 160;
+					}
+					else if (machine[b].level == 4) {
+						money += 240;
+					}
+					else if (machine[b].level == 5) {
+						money += 360;
+					}
+				}
+				else if (machine[b].type == "Packer") {
+					if (machine[b].level == 1) {
+						money += 60;
+					}
+					else if (machine[b].level == 2) {
+						money += 90;
+					}
+					else if (machine[b].level == 3) {
+						money += 140;
+					}
+					else if (machine[b].level == 4) {
+						money += 220;
+					}
+					else if (machine[b].level == 5) {
+						money += 340;
+					}
+				}
+				machine.erase(machine.begin() + b);
+			}
+			system("cls");
+			break;
+		}
+		case 5: {
 			system("cls");
 			return;
 		}
