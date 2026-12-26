@@ -8,7 +8,6 @@
 #include <limits>
 
 using namespace std;
-//show how much money left everywhere
 
 int main() {
 	srand(time(0));
@@ -16,14 +15,42 @@ int main() {
 	int day = 1;
 	int toys = 0;
 	bool won = false;
-	cout << "----------------------" << endl;
-	cout << "    SANTA WORKSHOP    " << endl;
-	cout << "----------------------" << endl << endl;
-	cout << "Santa needs your help." << endl;
-	cout << "He needs to produce 10.000 gift by the 25th of December" << endl << endl;
-	cout << "Press enter and start helping him." << endl;
-	cin.get();
-	system("cls");
+	vector <string> l = { "New game","Load game","Exit" };
+	int g = menu(l, "SANTA WORKSHOP");
+
+	switch (g) {
+	case 1: {
+		system("cls");
+		cout << "----------------------" << endl;
+		cout << "    SANTA WORKSHOP    " << endl;
+		cout << "----------------------" << endl << endl;
+		cout << "Santa needs your help." << endl;
+		cout << "He needs to produce 10.000 gift by the 25th of December" << endl << endl;
+		cout << "Press enter and start helping him." << endl;
+		cin.get();
+		system("cls");
+		break;
+	}
+	case 2: {
+		if (load(money, toys, day)) {
+			break;
+		}
+		else {
+			cout << "No game saved" << endl;
+			cout << "(Press enter to start new game)" << endl;
+			cin.get();
+			system("cls");
+			int money = 1000;
+			int day = 1;
+			int toys = 0;
+			break;
+		}
+		break;
+	}
+	case 3: {
+		return 0;
+	}
+	}
 
 	while (true) {
 		cout << "----------------" << endl;
@@ -110,6 +137,7 @@ int main() {
 			break;
 		}
 		day++;
+		save(money, toys, day);
 	}
 	if (won) {
 		cout << "---------------------" << endl;

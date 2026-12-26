@@ -1,9 +1,98 @@
+#include "structs.h"
+#include "system.h"
 #include <iostream>
 #include <conio.h>
 #include <string>
 #include <vector>
+#include <sstream>
+#include <fstream>
 
 using namespace std;
+
+const string f = "santaWorkshop.txt";
+
+bool load(int &money, int &toys, int &day) {
+	ifstream file(f);
+	if (!file.is_open()) {
+		return false;
+	}
+
+	string line;
+	if (getline(file , line)) {
+		stringstream ss(line);
+		string name;
+		string type;
+		string level;
+		while (getline(ss, name, ';') && !name.empty()) {
+			getline(ss, type, ';');
+			getline(ss, level, ';');
+			ELF c;
+			c.name = name;
+			c.type = type;
+			c.level = stoi(level);
+			elf.push_back(c);
+		}
+	}
+	if (getline(file, line)) {
+		stringstream ss(line);
+		string name;
+		string type;
+		string level;
+		while (getline(ss, name, ';') && !name.empty()) {
+			getline(ss, type, ';');
+			getline(ss, level, ';');
+			MACHINE c;
+			c.name = name;
+			c.type = type;
+			c.level = stoi(level);
+			machine.push_back(c);
+		}
+	}
+	if (getline(file, line)) {
+		stringstream ss(line);
+		string wood;
+		string electronic;
+		string boxes;
+		getline(ss, wood, ';');
+		getline(ss, electronic, ';');
+		getline(ss, boxes, ';');
+		materials.wood = stoi(wood);
+		materials.electronic = stoi(electronic);
+		materials.boxes = stoi(boxes);
+	}
+	if (getline(file, line)) {
+		stringstream ss(line);
+		string moneyT;
+		string daysT;
+		string toysT;
+		getline(ss, moneyT, ';');
+		getline(ss, toysT, ';');
+		getline(ss, daysT, ';');
+		money = stoi(moneyT);
+		toys = stoi(toysT);
+		day = stoi(daysT);
+	}
+	file.close();
+	return true;
+}
+
+void save(int money, int toys, int day) {
+	ofstream file(f);
+	if (!file.is_open()) {
+		return;
+	}
+	for (int i = 0; i < elf.size();i++) {
+		file << elf[i].name << ";" << elf[i].type << ";" << elf[i].level << ";";
+	}
+	file << endl;
+	for (int i = 0;i < machine.size();i++) {
+		file << machine[i].name << ";" << machine[i].type << ";" << machine[i].level << ";";
+	}
+	file << endl;
+	file << materials.wood<<";" << materials.electronic << ";" << materials.boxes << ";" << endl;
+	file << money << ";" << toys << ";" << day << ";" << endl;
+	file.close();
+}
 
 int inputControl(int min, int max) {
 	int input;
@@ -27,7 +116,7 @@ int inputControl(int min, int max) {
 	}
 }
 
-int menu(vector <string> s, string t, string message = "") {
+int menu(vector <string> s, string t, string message) {
 	int selected = 0;
 	while (true) {
 		if (t != "") {
