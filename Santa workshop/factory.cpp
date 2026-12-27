@@ -109,9 +109,7 @@ void factoryMenu(int& money) {
 					}
 					cout << endl << "EFFICIENCY: " << endl;
 					cout << eff("Toy maker")<<" gifts/day" << endl;
-					cout << endl << "(Press enter to continue)";
-					cin.get();
-					system("cls");
+					clear();
 					break;
 				}
 				case 2: {
@@ -136,9 +134,7 @@ void factoryMenu(int& money) {
 					}
 					cout << endl << "EFFICIENCY: " << endl;
 					cout << eff("Engineer") <<" gifts/day"<< endl;
-					cout << endl << "(Press enter to continue)";
-					cin.get();
-					system("cls");
+					clear();
 					break;
 				}
 				case 3: {
@@ -163,9 +159,7 @@ void factoryMenu(int& money) {
 					}
 					cout << endl << "EFFICIENCY: " << endl;
 					cout << eff("Assembler") <<" gifts/day" << endl;
-					cout << endl << "(Press enter to continue)";
-					cin.get();
-					system("cls");
+					clear();
 					break;
 				}
 				case 4: {
@@ -190,9 +184,7 @@ void factoryMenu(int& money) {
 					}
 					cout << endl << "EFFICIENCY: " << endl;
 					cout << eff("Packer") <<" gifts/day" << endl;
-					cout << endl << "(Press enter to continue)";
-					cin.get();
-					system("cls");
+					clear();
 					break;
 				}
 				case 5: {
@@ -235,9 +227,7 @@ void factoryMenu(int& money) {
 				maxEff = effP;
 			}
 			cout << maxEff << " gifts/day" << endl;
-			cout << endl << "Press enter to continue" << endl;
-			cin.get();
-			system("cls");
+			clear();
 			break;
 		}
 		case 3: {

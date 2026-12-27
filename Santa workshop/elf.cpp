@@ -35,17 +35,13 @@ void elfMenu(int& money) {
 
 				if (elf.empty()) {
 					cout << "No elf yet" << endl;
-					cout << endl << "(Press enter to continue)" << endl;
-					cin.get();
-					system("cls");
+					clear();
 					break;
 				}
 				for (int i = 0; i < elf.size();i++) {
 					cout << " " << elf[i].name << " " << elf[i].type << " level " << elf[i].level << endl;
 				}
-				cout << endl << "(Press enter to continue)" << endl;
-				cin.get();
-				system("cls");
+				clear();
 				break;
 			}
 			case 2: {
@@ -59,8 +55,7 @@ void elfMenu(int& money) {
 						if (money < 25) {
 							cout << endl;
 							cout << " Not enough money" << endl;
-							cout << "(Press enter to continue)" << endl;
-							cin.get();
+							clear();
 							break;
 						}
 						generateElf("Toy maker");
@@ -72,8 +67,7 @@ void elfMenu(int& money) {
 						cout << " Type:  " << elf[i].type << endl;
 						cout << " Level: " << elf[i].level << endl << endl;
 						money -= 25;
-						cout << "(Press enter to continue)" << endl;
-						cin.get();
+						clear();
 						break;
 					}
 					case 2: {
@@ -81,8 +75,7 @@ void elfMenu(int& money) {
 						if (money < 35) {
 							cout << endl;
 							cout << " Not enough money" << endl;
-							cout << "(Press enter to continue)" << endl;
-							cin.get();
+							clear();
 							break;
 						}
 						generateElf("Engineer");
@@ -94,9 +87,7 @@ void elfMenu(int& money) {
 						cout << " Type:  " << elf[i].type << endl;
 						cout << " Level: " << elf[i].level << endl << endl;
 						money -= 35;
-						cout << "(Press enter to continue)" << endl;
-						cin.get();
-						break;
+						clear();
 						break;
 					}
 					case 3: {
@@ -104,8 +95,7 @@ void elfMenu(int& money) {
 						if (money < 28) {
 							cout << endl;
 							cout << " Not enough money" << endl;
-							cout << "(Press enter to continue)" << endl;
-							cin.get();
+							clear();
 							break;
 						}
 						generateElf("Assembler");
@@ -117,9 +107,7 @@ void elfMenu(int& money) {
 						cout << " Type:  " << elf[i].type << endl;
 						cout << " Level: " << elf[i].level << endl << endl;
 						money -= 28;
-						cout << "(Press enter to continue)" << endl;
-						cin.get();
-						break;
+						clear();
 						break;
 					}
 					case 4: {
@@ -127,8 +115,7 @@ void elfMenu(int& money) {
 						if (money < 22) {
 							cout << endl;
 							cout << " Not enough money" << endl;
-							cout << "(Press enter to continue)" << endl;
-							cin.get();
+							clear();
 							break;
 						}
 						generateElf("Packer");
@@ -140,9 +127,7 @@ void elfMenu(int& money) {
 						cout << " Type:  " << elf[i].type << endl;
 						cout << " Level: " << elf[i].level << endl << endl;
 						money -= 22;
-						cout << "(Press enter to continue)" << endl;
-						cin.get();
-						break;
+						clear();
 						break;
 					}
 					case 5: {
@@ -162,9 +147,7 @@ void elfMenu(int& money) {
 				if (elf.empty()) {
 					cout << endl;
 					cout << "No elf to upgrade" << endl;
-					cout << endl << "(Press enter to continue)" << endl;
-					cin.get();
-					system("cls");
+					clear();
 					break;
 				}
 				while (true) {
@@ -204,9 +187,7 @@ void elfMenu(int& money) {
 						}
 						else {
 							cout << "Not enough money" << endl;
-							cout << "(Press enter to continue)" << endl;
-							cin.get();
-							system("cls");
+							clear();
 							continue;
 						}
 					}
@@ -217,9 +198,7 @@ void elfMenu(int& money) {
 						}
 						else {
 							cout << "Not enough money" << endl;
-							cout << "(Press enter to continue)" << endl;
-							cin.get();
-							system("cls");
+							clear();
 							continue;
 						}
 					}
@@ -230,9 +209,7 @@ void elfMenu(int& money) {
 						}
 						else {
 							cout << "Not enough money" << endl;
-							cout << "(Press enter to continue)" << endl;
-							cin.get();
-							system("cls");
+							clear();
 							continue;
 						}
 					}
@@ -243,9 +220,7 @@ void elfMenu(int& money) {
 						}
 						else {
 							cout << "Not enough money" << endl;
-							cout << "(Press enter to continue)" << endl;
-							cin.get();
-							system("cls");
+							clear();
 							continue;
 						}
 					}
@@ -259,10 +234,8 @@ void elfMenu(int& money) {
 			case 4: {
 				system("cls");
 				if (elf.empty()) {
-					cout << "Noelf to fire" << endl;
-					cout << "(Press enter to continue)" << endl;
-					cin.get();
-					system("cls");
+					cout << "No elf to fire" << endl;
+					clear();
 					break;
 				}
 

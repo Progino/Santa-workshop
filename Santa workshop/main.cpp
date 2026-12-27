@@ -14,7 +14,6 @@ int main() {
 	int money = 1000;
 	int day = 1;
 	int toys = 0;
-	float multiplier = 1;
 	bool won = false;
 	vector <string> l = { "New game","Load game","Exit" };
 	int g = menu(l, "SANTA WORKSHOP");
@@ -54,6 +53,7 @@ int main() {
 	}
 
 	while (true) {
+		float multiplier = 1;
 		cout << "----------------" << endl;
 		cout << "   DAY " << day << "/24" << endl;
 		cout << "----------------" << endl << endl;
@@ -151,8 +151,7 @@ int main() {
 		cout << "Elves: " << elf.size() << endl;
 		cout << "Machines: " << machine.size() << endl;
 		cout << "---------------------" << endl << endl;
-		cout << "Press enter and enjoy Christams!" << endl;
-		cin.get();
+		clear();
 		return 0;
 	}
 	else if (!won) {
@@ -164,8 +163,7 @@ int main() {
 		cout << "Elves: " << elf.size() << endl;
 		cout << "Machines: " << machine.size() << endl;
 		cout << "---------------------" << endl << endl;
-		cout << "Press enter to exit" << endl;
-		cin.get();
+		clear();
 		return 0;
 	}
 }

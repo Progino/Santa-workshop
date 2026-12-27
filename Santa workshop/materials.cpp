@@ -24,9 +24,7 @@ void materialsMenu(int &money) {
 			cout << "Wood and plastic   : " << materials.wood << endl;
 			cout << "Elecrtonic parts   : " << materials.electronic << endl;
 			cout << "Boxes and Wrappings: " << materials.boxes << endl;
-			cout << endl << "(Press enter to exit)" << endl;
-			cin.get();
-			system("cls");
+			clear();
 			break;
  		}
 		case 2: {
@@ -39,8 +37,7 @@ void materialsMenu(int &money) {
 					if (money < 10) {
 						system("cls");
 						cout << "Not enough money" << endl;
-						cout << "(Press enter to continue)" << endl;
-						cin.get();
+						clear();
 						continue;
 					}
 					money -= 10;
@@ -51,8 +48,7 @@ void materialsMenu(int &money) {
 					if (money < 15) {
 						system("cls");
 						cout << "Not enough money" << endl;
-						cout << "(Press enter to continue)" << endl;
-						cin.get();
+						clear();
 						continue;
 					}
 					money -= 15;
@@ -63,8 +59,7 @@ void materialsMenu(int &money) {
 					if (money < 5) {
 						system("cls");
 						cout << "Not enough money" << endl;
-						cout << "(Press enter to continue)" << endl;
-						cin.get();
+						clear();
 						continue;
 					}
 					money -= 5;
@@ -75,8 +70,7 @@ void materialsMenu(int &money) {
 					if (money < 30) {
 						system("cls");
 						cout << "Not enough money" << endl;
-						cout << "(Press enter to continue)" << endl;
-						cin.get();
+						clear();
 						continue;
 					}
 					money -= 30;

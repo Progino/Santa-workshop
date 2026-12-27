@@ -188,6 +188,20 @@ void events(int &money,int &toys,float &multiplier) {
 		cout << "(You'll always win something)" << endl;
 		vector <string> b = { "Buy ticket(10$)","Refuse the offer" };
 		int c = select(b);
+		if (c == 2) {
+			system("cls");
+			break;
+		}
+		if (c == 1) {
+			if (money < 10) {
+				cout << "You don't have enough money" << endl;
+				clear();
+				break;
+			}
+			else {
+				money -= 10;
+			}
+		}
 		int r = rand() % 10 + 1;
 		if (r <= 5) {
 			cout << "You win 10 material of each type" << endl;
@@ -241,7 +255,7 @@ void events(int &money,int &toys,float &multiplier) {
 				cout << " +1 Auto-wrapper" << endl;
 				MACHINE e;
 				e.name = "Auto-wrapper";
-				e.type = "Packet";
+				e.type = "Packer";
 				e.level = 1;
 				machine.push_back(e);
 				clear();
@@ -372,10 +386,14 @@ void events(int &money,int &toys,float &multiplier) {
 		}
 		else {
 			int r = rand() % machine.size();
-			machine[r].level += 1;
+			if (machine[r].level < 5) {
+				machine[r].level += 1;
+			}
 			cout << machine[r].name << " +1 level" << endl;
 			r = rand() % machine.size();
-			machine[r].level += 1;
+			if (machine[r].level < 5) {
+				machine[r].level += 1;
+			}
 			cout << machine[r].name << " +1 level" << endl;
 			clear();
 			break;

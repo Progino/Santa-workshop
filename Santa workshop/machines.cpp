@@ -19,9 +19,7 @@ void machineMenu(int& money) {
 			system("cls");
 			if (machine.empty()) {
 				cout << "No machines yet" << endl;
-				cout << "Press enter to continue)" << endl;
-				cin.get();
-				system("cls");
+				clear();
 				break;
 			}
 			cout << "--------------------" << endl;
@@ -30,9 +28,7 @@ void machineMenu(int& money) {
 			for (int i = 0;i < machine.size();i++) {
 				cout << " " << machine[i].name << " level: " << machine[i].level << endl;
 			}
-			cout << endl << "(Press enter to exit)" << endl;
-			cin.get();
-			system("cls");
+			clear();
 			break;
 		}
 		case 2: {
@@ -43,9 +39,7 @@ void machineMenu(int& money) {
 				case 1: {
 					if (money < 75) {
 						cout << "Not enough money" << endl;
-						cout << "(Press enter to exit)" << endl;
-						cin.get();
-						system("cls");
+						clear();
 						break;
 					}
 					MACHINE mac;
@@ -60,17 +54,13 @@ void machineMenu(int& money) {
 					cout << "---------------" << endl << endl;
 					cout << mac.name << endl;
 					cout << "Level: " << mac.level << endl;
-					cout << endl << "(Press enter to continue)" << endl;
-					cin.get();
-					system("cls");
+					clear();
 					break;
 				}
 				case 2: {
 					if (money < 95) {
 						cout << "Not enough money" << endl;
-						cout << "(Press enter to exit)" << endl;
-						cin.get();
-						system("cls");
+						clear();
 						break;
 					}
 					MACHINE mac;
@@ -85,18 +75,14 @@ void machineMenu(int& money) {
 					cout << "---------------" << endl << endl;
 					cout << mac.name << endl;
 					cout << "Level: " << mac.level << endl;
-					cout << endl << "(Press enter to continue)" << endl;
-					cin.get();
-					system("cls");
+					clear();
 					break;
 					break;
 				}
 				case 3: {
 					if (money < 80) {
 						cout << "Not enough money" << endl;
-						cout << "(Press enter to exit)" << endl;
-						cin.get();
-						system("cls");
+						clear();
 						break;
 					}
 					MACHINE mac;
@@ -111,18 +97,14 @@ void machineMenu(int& money) {
 					cout << "---------------" << endl << endl;
 					cout << mac.name << endl;
 					cout << "Level: " << mac.level << endl;
-					cout << endl << "(Press enter to continue)" << endl;
-					cin.get();
-					system("cls");
+					clear();
 					break;
 					break;
 				}
 				case 4: {
 					if (money < 60) {
 						cout << "Not enough money" << endl;
-						cout << "(Press enter to exit)" << endl;
-						cin.get();
-						system("cls");
+						clear();
 						break;
 					}
 					MACHINE mac;
@@ -137,9 +119,7 @@ void machineMenu(int& money) {
 					cout << "---------------" << endl << endl;
 					cout << mac.name << endl;
 					cout << "Level: " << mac.level << endl;
-					cout << endl << "(Press enter to continue)" << endl;
-					cin.get();
-					system("cls");
+					clear();
 					break;
 				}
 				case 5: {
@@ -158,9 +138,7 @@ void machineMenu(int& money) {
 			system("cls");
 			if (machine.empty()) {
 				cout <<endl << "No machine to upgrade" << endl;
-				cout << "(Press enter to continue)" << endl;
-				cin.get();
-				system("cls");
+				clear();
 				break;
 			}
 			while (true) {
@@ -196,9 +174,7 @@ void machineMenu(int& money) {
 				if (machine[b].level == 1) {
 					if (money < 30) {
 						cout << "Not enough money" << endl;
-						cout << "(Press enter to continue)" << endl;
-						cin.get();
-						system("cls");
+						clear();
 						continue;
 					}
 					else {
@@ -210,9 +186,7 @@ void machineMenu(int& money) {
 				else if (machine[b].level == 2) {
 					if (money < 50) {
 						cout << "Not enough money" << endl;
-						cout << "(Press enter to continue)" << endl;
-						cin.get();
-						system("cls");
+						clear();
 						continue;
 					}
 					else {
@@ -224,9 +198,7 @@ void machineMenu(int& money) {
 				else if (machine[b].level == 3) {
 					if (money < 80) {
 						cout << "Not enough money" << endl;
-						cout << "(Press enter to continue)" << endl;
-						cin.get();
-						system("cls");
+						clear();
 						continue;
 					}
 					else {
@@ -238,9 +210,7 @@ void machineMenu(int& money) {
 				else if (machine[b].level == 4) {
 					if (money < 120) {
 						cout << "Not enough money" << endl;
-						cout << "(Press enter to continue)" << endl;
-						cin.get();
-						system("cls");
+						clear();
 						continue;
 					}
 					else {
@@ -260,9 +230,7 @@ void machineMenu(int& money) {
 			if (machine.empty()) {
 				system("cls");
 				cout << "No machine to sell" << endl;
-				cout << "(Press enter to continue" << endl;
-				cin.get();
-				system("cls");
+				clear();
 				break;
 			}
 			while (true) {
