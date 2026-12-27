@@ -202,3 +202,9 @@ int select(vector <string> s) {
 		system("cls");
 	}
 }
+
+void clear() {
+	cout <<endl<< "(Press enter to continue)" << endl;
+	cin.get();
+	system("cls");
+}

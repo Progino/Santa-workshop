@@ -14,7 +14,7 @@ int main() {
 	int money = 1000;
 	int day = 1;
 	int toys = 0;
-	float multiplier = 0;
+	float multiplier = 1;
 	bool won = false;
 	vector <string> l = { "New game","Load game","Exit" };
 	int g = menu(l, "SANTA WORKSHOP");
@@ -122,7 +122,7 @@ int main() {
 			materials.wood -= (matMax * multiplier);
 			materials.electronic -= (matMax * multiplier);
 			materials.boxes -= (matMax * multiplier);
-			money += matMax(matMax * multiplier);
+			money += (matMax * multiplier);
 		}
 		else if (effMax <= matMax) {
 			toys += (effMax * multiplier);
