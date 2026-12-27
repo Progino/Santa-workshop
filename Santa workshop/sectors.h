@@ -13,3 +13,5 @@ void factoryMenu(int& money);
 void machineMenu(int& money);
 
 void materialsMenu(int& money);
+
+void events(int& money, int& toys, float& multiplier);

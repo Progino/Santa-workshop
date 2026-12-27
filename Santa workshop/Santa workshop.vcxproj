@@ -139,6 +139,7 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="events.cpp" />
     <ClCompile Include="factory.cpp" />
     <ClCompile Include="elf.cpp" />
     <ClCompile Include="machines.cpp" />

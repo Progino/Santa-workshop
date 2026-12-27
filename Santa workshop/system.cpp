@@ -169,6 +169,7 @@ int menu(vector <string> s, string t, string message) {
 
 int select(vector <string> s) {
 	int selected = 0;
+	while (true) {
 		for (int i = 0;i < s.size();i++) {
 			if (i == selected) {
 				cout << "\033[106;30m";
@@ -200,3 +201,4 @@ int select(vector <string> s) {
 		}
 		system("cls");
 	}
+}

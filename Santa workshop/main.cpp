@@ -14,6 +14,7 @@ int main() {
 	int money = 1000;
 	int day = 1;
 	int toys = 0;
+	float multiplier = 0;
 	bool won = false;
 	vector <string> l = { "New game","Load game","Exit" };
 	int g = menu(l, "SANTA WORKSHOP");
@@ -92,6 +93,8 @@ int main() {
 				break;
 			}
 		}
+		events(money, toys, multiplier);
+
 		int effMax = 0;
 		int effT = eff("Toy maker");
 		int effE = eff("Engineer");
@@ -115,18 +118,18 @@ int main() {
 			matMax = materials.boxes;
 		}
 		if (effMax > matMax) {
-			toys += matMax;
-			materials.wood -= matMax;
-			materials.electronic -= matMax;
-			materials.boxes -= matMax;
-			money += matMax;
+			toys += (matMax * multiplier);
+			materials.wood -= (matMax * multiplier);
+			materials.electronic -= (matMax * multiplier);
+			materials.boxes -= (matMax * multiplier);
+			money += matMax(matMax * multiplier);
 		}
 		else if (effMax <= matMax) {
-			toys += effMax;
-			materials.wood -= effMax;
-			materials.electronic -= effMax;
-			materials.boxes -= effMax;
-			money += effMax;
+			toys += (effMax * multiplier);
+			materials.wood -= (effMax * multiplier);
+			materials.electronic -= (effMax * multiplier);
+			materials.boxes -= (effMax * multiplier);
+			money += (effMax * multiplier);
 		}
 		if (toys >= 10000) {
 			won = true;
